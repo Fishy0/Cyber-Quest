@@ -1,14 +1,71 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="CyberQuest.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:CyberQuest"
-    Title="CyberQuest">
+<Shell x:Class="CyberQuest.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:CyberQuest.Views"
+       FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Brand}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.TabBarBackgroundColor="{StaticResource PageBg}"
+       Shell.TabBarForegroundColor="{StaticResource Brand}"
+       Shell.TabBarTitleColor="{StaticResource Brand}"
+       Shell.TabBarUnselectedColor="{StaticResource TextSecondary}"
+       Shell.FlyoutBackgroundColor="{StaticResource PageBg}">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Profile header at the top of the drawer -->
+    <Shell.FlyoutHeader>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="20,40,20,16"
+              BackgroundColor="{StaticResource BrandSoft}">
+            <Border WidthRequest="48" HeightRequest="48" BackgroundColor="White"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 24">
+                <Label Text="👤" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label x:Name="ProfileNameLabel" FontFamily="OpenSansSemibold" FontSize="20" />
+                <Label Text="View profile" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Audio narration toggle pinned to the bottom of the drawer -->
+    <Shell.FlyoutFooter>
+        <Grid ColumnDefinitions="*,Auto" Padding="20,16" BackgroundColor="{StaticResource CardBg}">
+            <Label Text="Audio narration" VerticalOptions="Center" />
+            <Switch x:Name="AudioSwitch" Grid.Column="1" Toggled="OnAudioToggled"
+                    OnColor="{StaticResource Brand}"
+                    SemanticProperties.Description="Audio narration" />
+        </Grid>
+    </Shell.FlyoutFooter>
+
+    <!-- Same entries show in the bottom tab bar AND as separate drawer items -->
+    <FlyoutItem Title="Main" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Home" Icon="home.png" Route="HomePage"
+                      ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Scenarios" Icon="cards.png" Route="ScenariosPage"
+                      ContentTemplate="{DataTemplate views:ScenariosPage}" />
+        <ShellContent Title="Leaders" Icon="trophy.png" Route="LeaderboardPage"
+                      ContentTemplate="{DataTemplate views:LeaderboardPage}" />
+        <ShellContent Title="Settings" Icon="settings.png" Route="SettingsPage"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <!-- Drawer-only destinations (keeps the tab bar to 4 large targets) -->
+    <ShellContent Title="Quizzes" Icon="quiz.png" Route="QuizPage"
+                  ContentTemplate="{DataTemplate views:QuizPage}" />
+    <ShellContent Title="My progress" Icon="chart.png" Route="ProgressPage"
+                  ContentTemplate="{DataTemplate views:ProgressPage}" />
+    <ShellContent Title="Help and support" Icon="help.png" Route="HelpPage"
+                  ContentTemplate="{DataTemplate views:HelpPage}" />
+
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="20,0" HeightRequest="64">
+                <Image Source="{Binding FlyoutIcon}" WidthRequest="24" HeightRequest="24"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Title}" FontSize="18" VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
 
 </Shell>

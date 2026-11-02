@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CyberQuest.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CyberQuest.ViewModels"
+             xmlns:models="clr-namespace:CyberQuest.Models"
+             x:DataType="vm:HomeViewModel"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Greeting}" Style="{StaticResource TitleLabel}"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Let's spot some scams today" Style="{StaticResource SecondaryLabel}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" WidthRequest="48" HeightRequest="48"
+                        BackgroundColor="{StaticResource BrandSoft}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24"
+                        SemanticProperties.Description="Your profile">
+                    <Label Text="👤" HorizontalOptions="Center" VerticalOptions="Center" FontSize="22" />
+                </Border>
+            </Grid>
+
+            <!-- Stats -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource Card}"
+                        SemanticProperties.Description="{Binding ScamsSpotted, StringFormat='{0} scams spotted'}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding ScamsSpotted}" FontSize="30" HorizontalOptions="Center"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="Scams spotted" Style="{StaticResource SecondaryLabel}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}"
+                        SemanticProperties.Description="{Binding StreakDays, StringFormat='Current streak: day {0}'}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding StreakDays, StringFormat='Day {0}'}" FontSize="30"
+                               HorizontalOptions="Center" FontFamily="OpenSansSemibold" />
+                        <Label Text="Current streak" Style="{StaticResource SecondaryLabel}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Continue learning -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Continue learning" Style="{StaticResource SecondaryLabel}"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <Button Style="{StaticResource PrimaryButton}"
+                        MinimumHeightRequest="80"
+                        FontSize="{StaticResource FontLarge}"
+                        Text="{Binding ContinueCategory.Title}"
+                        Command="{Binding ContinueLearningCommand}"
+                        SemanticProperties.Hint="Resumes your current lesson" />
+                <Label Text="{Binding ContinueCategory.ProgressText}" Style="{StaticResource SecondaryLabel}" />
+            </VerticalStackLayout>
+
+            <!-- All categories -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Practice a scam type" Style="{StaticResource SecondaryLabel}"
+                       SemanticProperties.HeadingLevel="Level2" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:ScenarioCategory">
+                            <Button Text="{Binding Title}"
+                                    HorizontalOptions="Fill"
+                                    Command="{Binding OpenCommand}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button Text="View leaderboard"
+                        Command="{Binding OpenLeaderboardCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CyberQuest.Views.ScenarioPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CyberQuest.ViewModels"
+             x:DataType="vm:ScenarioViewModel"
+             Title="Scenario">
+
+    <ContentPage.Resources>
+        <Color x:Key="PhoneBg">#1A1A1A</Color>
+        <Color x:Key="DangerRed">#A32D2D</Color>
+        <Color x:Key="BubbleBg">#E6F1FB</Color>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- ============ PLAYING ============ -->
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding IsPlaying}">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding ProgressText}" Style="{StaticResource SecondaryLabel}" />
+                    <ProgressBar Progress="{Binding ProgressValue}"
+                                 ProgressColor="{StaticResource Brand}" />
+                </VerticalStackLayout>
+
+                <Label Text="{Binding CurrentScenario.Intro}" Style="{StaticResource SecondaryLabel}" />
+
+                <!-- Format 1: EMAIL -->
+                <Border IsVisible="{Binding IsEmail}" Padding="0" BackgroundColor="White"
+                        Stroke="#D3D1C7" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout>
+                        <VerticalStackLayout Padding="14,12" Spacing="4"
+                                             BackgroundColor="{StaticResource CardBg}">
+                            <Label Text="{Binding CurrentScenario.Sender, StringFormat='From: {0}'}" FontSize="15" />
+                            <Label Text="{Binding CurrentScenario.Subject, StringFormat='Subject: {0}'}"
+                                   FontFamily="OpenSansSemibold" FontSize="15" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Padding="14" Spacing="12">
+                            <Label Text="{Binding CurrentScenario.Body}" LineHeight="1.3" />
+                            <Border IsVisible="{Binding CurrentScenario.HasAction}"
+                                    BackgroundColor="{StaticResource DangerRed}" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8" Padding="12">
+                                <Label Text="{Binding CurrentScenario.ActionLabel}" TextColor="White"
+                                       FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Format 2: PHONE CALL -->
+                <Border IsVisible="{Binding IsPhoneCall}" BackgroundColor="{StaticResource PhoneBg}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="20">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📞 Incoming call" TextColor="#B4B2A9" FontSize="15" />
+                        <Label Text="{Binding CurrentScenario.Sender}" TextColor="White"
+                               FontFamily="OpenSansSemibold" FontSize="22" />
+                        <Label Text="The caller says:" TextColor="#B4B2A9" FontSize="15" Margin="0,8,0,0" />
+                        <Label Text="{Binding CurrentScenario.Body}" TextColor="White" LineHeight="1.3" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Format 3: TEXT MESSAGE -->
+                <VerticalStackLayout IsVisible="{Binding IsTextMessage}" Spacing="6">
+                    <Label Text="{Binding CurrentScenario.Sender}" Style="{StaticResource SecondaryLabel}" />
+                    <Border BackgroundColor="{StaticResource BubbleBg}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18" Padding="16" HorizontalOptions="Start">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding CurrentScenario.Body}" LineHeight="1.3" />
+                            <Label Text="{Binding CurrentScenario.ActionLabel}"
+                                   IsVisible="{Binding CurrentScenario.HasAction}"
+                                   TextColor="{StaticResource Brand}" TextDecorations="Underline" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Button Text="🔊  Hear this read aloud"
+                        Command="{Binding ReadAloudCommand}"
+                        SemanticProperties.Hint="Reads the message out loud" />
+
+                <!-- Answer buttons -->
+                <VerticalStackLayout Spacing="10" IsVisible="{Binding IsAnswering}">
+                    <Button Text="This looks like a scam" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding AnswerScamCommand}" />
+                    <Button Text="This looks legitimate"
+                            Command="{Binding AnswerLegitCommand}" />
+                </VerticalStackLayout>
+
+                <!-- Immediate feedback -->
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding HasAnswered}">
+                    <Border BackgroundColor="{Binding FeedbackBackground}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12" Padding="16">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding FeedbackTitle}" TextColor="{Binding FeedbackTextColor}"
+                                   FontFamily="OpenSansSemibold" FontSize="20"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="{Binding FeedbackText}" TextColor="{Binding FeedbackTextColor}"
+                                   LineHeight="1.3" />
+                            <Label Text="{Binding CluesHeading}" TextColor="{Binding FeedbackTextColor}"
+                                   FontFamily="OpenSansSemibold" Margin="0,6,0,0" />
+                            <Label Text="{Binding CluesText}" TextColor="{Binding FeedbackTextColor}"
+                                   LineHeight="1.3" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Button Text="{Binding NextButtonText}" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding NextCommand}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- ============ FINISHED ============ -->
+            <VerticalStackLayout Spacing="16" IsVisible="{Binding IsFinished}">
+                <Label Text="All done!" Style="{StaticResource TitleLabel}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Border Style="{StaticResource Card}">
+                    <Label Text="{Binding SummaryText}" FontSize="20" />
+                </Border>
+                <Button Text="Try again" Command="{Binding RestartCommand}" />
+                <Button Text="Back to home" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding BackHomeCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

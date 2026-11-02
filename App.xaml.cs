@@ -1,15 +1,13 @@
-﻿namespace CyberQuest
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+namespace CyberQuest;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+public partial class App : Application
+{
+    public App()
+    {
+        InitializeComponent();
     }
+
+    // .NET 9: Application.MainPage is obsolete; create the window here instead.
+    protected override Window CreateWindow(IActivationState? activationState)
+        => new Window(new AppShell());
 }
