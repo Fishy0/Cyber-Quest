@@ -3,7 +3,6 @@
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CyberQuest.ViewModels"
-             xmlns:models="clr-namespace:CyberQuest.Models"
              x:DataType="vm:HomeViewModel"
              Title="Home">
 
@@ -60,21 +59,10 @@
                 <Label Text="{Binding ContinueCategory.ProgressText}" Style="{StaticResource SecondaryLabel}" />
             </VerticalStackLayout>
 
-            <!-- All categories -->
+            <!-- Shortcuts -->
             <VerticalStackLayout Spacing="12">
-                <Label Text="Practice a scam type" Style="{StaticResource SecondaryLabel}"
-                       SemanticProperties.HeadingLevel="Level2" />
-
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="12">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="models:ScenarioCategory">
-                            <Button Text="{Binding Title}"
-                                    HorizontalOptions="Fill"
-                                    Command="{Binding OpenCommand}" />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-
+                <Button Text="Browse all scenarios"
+                        Command="{Binding BrowseScenariosCommand}" />
                 <Button Text="View leaderboard"
                         Command="{Binding OpenLeaderboardCommand}" />
             </VerticalStackLayout>

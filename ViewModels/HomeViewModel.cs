@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 using CyberQuest.Models;
 using CyberQuest.Services;
@@ -37,31 +36,18 @@ public class HomeViewModel : ObservableObject
         set => SetProperty(ref continueCategory, value);
     }
 
-    public ObservableCollection<ScenarioCategory> Categories { get; } = new()
-    {
-        new() { Id = "phishing", Title = "Phishing emails",         CompletedLessons = 2 },
-        new() { Id = "phone",    Title = "Phone scam scenarios" },
-        new() { Id = "tech",     Title = "Tech support scams" },
-        new() { Id = "romance",  Title = "Romance and lottery scams" },
-    };
-
     public ICommand ContinueLearningCommand { get; }
+    public ICommand BrowseScenariosCommand { get; }
     public ICommand OpenLeaderboardCommand { get; }
 
     public HomeViewModel()
     {
-        foreach (var category in Categories)
-        {
-            var id = category.Id;
-            category.OpenCommand = new Command(async () => await OpenCategoryAsync(id));
-        }
+        // For now "continue" is the first category; later, pick the one the user last played.
+        continueCategory = CategoryCatalog.CreateAll()[0];
 
-        continueCategory = Categories[0];
-
-        ContinueLearningCommand = new Command(async () => await OpenCategoryAsync(ContinueCategory.Id));
+        ContinueLearningCommand = new Command(async () =>
+            await Shell.Current.GoToAsync($"{nameof(ScenarioPage)}?categoryId={ContinueCategory.Id}"));
+        BrowseScenariosCommand = new Command(async () => await Shell.Current.GoToAsync("//ScenariosPage"));
         OpenLeaderboardCommand = new Command(async () => await Shell.Current.GoToAsync("//LeaderboardPage"));
     }
-
-    private static Task OpenCategoryAsync(string categoryId) =>
-        Shell.Current.GoToAsync($"{nameof(ScenarioPage)}?categoryId={categoryId}");
 }

@@ -20,6 +20,8 @@ public static class MauiProgram
         builder.Services.AddTransient<HomePage>();
         builder.Services.AddTransient<ScenarioViewModel>();
         builder.Services.AddTransient<ScenarioPage>();
+        builder.Services.AddTransient<ScenariosViewModel>();
+        builder.Services.AddTransient<ScenariosPage>();
 
         return builder.Build();
     }
