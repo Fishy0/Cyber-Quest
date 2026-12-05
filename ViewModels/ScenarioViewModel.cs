@@ -115,6 +115,9 @@ public class ScenarioViewModel : ObservableObject
         var correct = saidScam == s.IsScam;
         if (correct) correctCount++;
 
+        // Save this answer (scams spotted, scenarios completed).
+        ProgressService.RecordAnswer(s.Id, correct, s.IsScam);
+
         FeedbackTitle = correct ? "That's right" : "Not quite";
         FeedbackText = s.IsScam
             ? $"This was a scam. {s.Explanation}"
@@ -137,6 +140,10 @@ public class ScenarioViewModel : ObservableObject
         if (index >= scenarios.Count)
         {
             SummaryText = $"You got {correctCount} of {scenarios.Count} right.";
+
+            // Save the finished session (feeds the Progress page).
+            ProgressService.RecordSession(categoryId, correctCount, scenarios.Count);
+
             Finish();
         }
         else
@@ -165,7 +172,8 @@ public class ScenarioViewModel : ObservableObject
         }
         catch (Exception)
         {
-            // Narration is optional; never crash the lesson because speech failed or was cancelled.
+            // Narration is optional; never crash the lesson because speech failed or was cancelled. All text to speech stuff was done by Claude; 
+            // we're not sure if we'll be recording one of our voices for the narration text in the future.
         }
     }
 

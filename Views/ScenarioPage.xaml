@@ -15,7 +15,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
 
-            <!-- ============ PLAYING ============ -->
+            <!-- ============ PLAYING ============ The questions themselves were made by Claude. Next term the scenarios will be the ones designed by the team. -->
             <VerticalStackLayout Spacing="16" IsVisible="{Binding IsPlaying}">
 
                 <VerticalStackLayout Spacing="6">

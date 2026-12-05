@@ -5,7 +5,7 @@
     <Application.Resources>
         <ResourceDictionary>
 
-            <!-- High-contrast palette (WCAG AA against white) -->
+            <!-- High-contrast palette (will be changed to align with work from team rather than Claude's high contrast colors) -->
             <Color x:Key="Brand">#185FA5</Color>
             <Color x:Key="BrandSoft">#E6F1FB</Color>
             <Color x:Key="BrandDark">#0C447C</Color>
@@ -14,7 +14,7 @@
             <Color x:Key="TextPrimary">#1A1A1A</Color>
             <Color x:Key="TextSecondary">#4A4A47</Color>
 
-            <!-- Senior-friendly sizing tokens -->
+            <!-- Senior-friendly font size -->
             <x:Double x:Key="FontBody">18</x:Double>
             <x:Double x:Key="FontLarge">20</x:Double>
             <x:Double x:Key="FontTitle">26</x:Double>

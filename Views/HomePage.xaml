@@ -63,6 +63,8 @@
             <VerticalStackLayout Spacing="12">
                 <Button Text="Browse all scenarios"
                         Command="{Binding BrowseScenariosCommand}" />
+                <Button Text="My progress"
+                        Command="{Binding OpenProgressCommand}" />
                 <Button Text="View leaderboard"
                         Command="{Binding OpenLeaderboardCommand}" />
             </VerticalStackLayout>

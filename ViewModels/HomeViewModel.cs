@@ -5,11 +5,11 @@ using CyberQuest.Views;
 
 namespace CyberQuest.ViewModels;
 
-public class HomeViewModel : ObservableObject
+public partial class HomeViewModel : ObservableObject
 {
     private string greeting = $"Hi, {AppSettings.UserName}";
-    private int scamsSpotted = 12;
-    private int streakDays = 5;
+    private int scamsSpotted;
+    private int streakDays;
     private ScenarioCategory continueCategory;
 
     public string Greeting
@@ -38,16 +38,35 @@ public class HomeViewModel : ObservableObject
 
     public ICommand ContinueLearningCommand { get; }
     public ICommand BrowseScenariosCommand { get; }
+    public ICommand OpenProgressCommand { get; }
     public ICommand OpenLeaderboardCommand { get; }
 
     public HomeViewModel()
     {
-        // For now "continue" is the first category; later, pick the one the user last played.
-        continueCategory = CategoryCatalog.CreateAll()[0];
+        continueCategory = PickContinueCategory();
 
         ContinueLearningCommand = new Command(async () =>
             await Shell.Current.GoToAsync($"{nameof(ScenarioPage)}?categoryId={ContinueCategory.Id}"));
         BrowseScenariosCommand = new Command(async () => await Shell.Current.GoToAsync("//ScenariosPage"));
+        OpenProgressCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(ProgressPage)));
         OpenLeaderboardCommand = new Command(async () => await Shell.Current.GoToAsync("//LeaderboardPage"));
+
+        Refresh();
+    }
+
+    /// <summary>Re-reads saved progress. The page calls this every time it appears.</summary>
+    public void Refresh()
+    {
+        Greeting = $"Hi, {AppSettings.UserName}";
+        ScamsSpotted = ProgressService.ScamsSpotted;
+        StreakDays = ProgressService.StreakDays();
+        ContinueCategory = PickContinueCategory();
+    }
+
+    // First category that is not finished yet; otherwise the first one.
+    private static ScenarioCategory PickContinueCategory()
+    {
+        var all = CategoryCatalog.CreateAll();
+        return all.FirstOrDefault(c => c.CompletedLessons < c.TotalLessons) ?? all[0];
     }
 }

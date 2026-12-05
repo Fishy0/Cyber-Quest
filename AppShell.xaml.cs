@@ -1,4 +1,3 @@
-using CyberQuest.Services;
 using CyberQuest.Views;
 
 namespace CyberQuest;
@@ -9,13 +8,8 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
-        // Pages reached by pushing (not part of the tab bar or drawer)
+        // Pages opened by pushing on top of a tab (they get a back arrow).
         Routing.RegisterRoute(nameof(ScenarioPage), typeof(ScenarioPage));
-
-        ProfileNameLabel.Text = AppSettings.UserName;
-        AudioSwitch.IsToggled = AppSettings.AudioNarration;
+        Routing.RegisterRoute(nameof(ProgressPage), typeof(ProgressPage));
     }
-
-    private void OnAudioToggled(object? sender, ToggledEventArgs e)
-        => AppSettings.AudioNarration = e.Value;
 }

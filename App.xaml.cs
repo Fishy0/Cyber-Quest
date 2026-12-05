@@ -7,7 +7,7 @@ public partial class App : Application
         InitializeComponent();
     }
 
-    // .NET 9: Application.MainPage is obsolete; create the window here instead.
+    // .NET 9: Application.MainPage is obsolete; create the window here instead. Note: Used Claude for that.
     protected override Window CreateWindow(IActivationState? activationState)
         => new Window(new AppShell());
 }
