@@ -1,14 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="CyberQuest.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:CyberQuest"
-    Title="CyberQuest">
+<Shell x:Class="CyberQuest.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:CyberQuest.Views"
+       FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{StaticResource Brand}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.TabBarBackgroundColor="{StaticResource PageBg}"
+       Shell.TabBarForegroundColor="{StaticResource Brand}"
+       Shell.TabBarTitleColor="{StaticResource Brand}"
+       Shell.TabBarUnselectedColor="{StaticResource TextSecondary}">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Bottom tab bar -->
+    <TabBar>
+        <ShellContent Title="Home" Icon="home.png" Route="HomePage"
+                      ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Scenarios" Icon="cards.png" Route="ScenariosPage"
+                      ContentTemplate="{DataTemplate views:ScenariosPage}" />
+        <ShellContent Title="Leaders" Icon="trophy.png" Route="LeaderboardPage"
+                      ContentTemplate="{DataTemplate views:LeaderboardPage}" />
+        <ShellContent Title="Settings" Icon="settings.png" Route="SettingsPage"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
 
 </Shell>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="CyberQuest.Views.ProgressPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CyberQuest.ViewModels"
+             xmlns:models="clr-namespace:CyberQuest.Models"
+             x:DataType="vm:ProgressViewModel"
+             Title="My progress">
+
+    <ContentPage.Resources>
+        <Color x:Key="WarnBg">#FAEEDA</Color>
+        <Color x:Key="WarnText">#633806</Color>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="22">
+
+            <!-- Overall score -->
+            <Border BackgroundColor="{StaticResource BrandSoft}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12" Padding="18"
+                    SemanticProperties.Description="{Binding OverallText, StringFormat='Your scam spotting score is {0}'}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Scam-spotting score" TextColor="{StaticResource BrandDark}"
+                           FontFamily="OpenSansSemibold" FontSize="18"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="{Binding OverallText}" TextColor="{StaticResource BrandDark}"
+                           FontFamily="OpenSansSemibold" FontSize="44" />
+                    <ProgressBar Progress="{Binding OverallProgress}"
+                                 ProgressColor="{StaticResource Brand}" />
+                    <Label Text="{Binding ScoreSubtitle}" TextColor="{StaticResource BrandDark}"
+                           FontSize="16" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Stats -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border Style="{StaticResource Card}" Padding="8,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding ScamsSpotted}" FontFamily="OpenSansSemibold" FontSize="22"
+                               HorizontalOptions="Center" />
+                        <Label Text="Scams spotted" Style="{StaticResource SecondaryLabel}" FontSize="13"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="8,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding ScenariosDoneText}" FontFamily="OpenSansSemibold" FontSize="22"
+                               HorizontalOptions="Center" />
+                        <Label Text="Scenarios done" Style="{StaticResource SecondaryLabel}" FontSize="13"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="8,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding StreakText}" FontFamily="OpenSansSemibold" FontSize="22"
+                               HorizontalOptions="Center" />
+                        <Label Text="Streak" Style="{StaticResource SecondaryLabel}" FontSize="13"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Accuracy by scam type -->
+            <VerticalStackLayout Spacing="14">
+                <Label Text="How you do by scam type" FontFamily="OpenSansSemibold" FontSize="20"
+                       SemanticProperties.HeadingLevel="Level2" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="14">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:CategoryProgress">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Title}" />
+                                    <Label Grid.Column="1" Text="{Binding PercentText}"
+                                           TextColor="{Binding PercentColor}" FontFamily="OpenSansSemibold" />
+                                </Grid>
+                                <ProgressBar Progress="{Binding Progress}" ProgressColor="{Binding BarColor}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Needs practice -->
+            <Border IsVisible="{Binding NeedsPractice}" BackgroundColor="{StaticResource WarnBg}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Needs practice" TextColor="{StaticResource WarnText}"
+                           FontFamily="OpenSansSemibold" FontSize="18"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="{Binding NeedsPracticeText}" TextColor="{StaticResource WarnText}"
+                           FontSize="16" />
+                    <Button Text="Practice these scams" Style="{StaticResource PrimaryButton}"
+                            Margin="0,6,0,0" Command="{Binding PracticeCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recent results -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Recent results" FontFamily="OpenSansSemibold" FontSize="20"
+                       SemanticProperties.HeadingLevel="Level2" />
+
+                <Label Text="Finish a scenario and your results will appear here."
+                       Style="{StaticResource SecondaryLabel}"
+                       IsVisible="{Binding IsEmpty}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recent}" Spacing="0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:RecentResult">
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Title}" />
+                                    <Label Text="{Binding WhenText}" Style="{StaticResource SecondaryLabel}"
+                                           FontSize="14" />
+                                </VerticalStackLayout>
+                                <Border Grid.Column="1" BackgroundColor="{Binding BadgeBackground}"
+                                        StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                                        Padding="12,6" VerticalOptions="Center">
+                                    <Label Text="{Binding ScoreText}" TextColor="{Binding BadgeTextColor}"
+                                           FontFamily="OpenSansSemibold" FontSize="16" />
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
